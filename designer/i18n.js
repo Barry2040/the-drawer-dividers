@@ -131,6 +131,12 @@ const EN = {
   'Fertig – {} STL-Dateien bereit.': 'Done – {} STL files ready.', 'Fertig – {} von {} Platten erzeugt.': 'Done – {} of {} plates made.',
   'OpenSCAD wird geladen …': 'Loading OpenSCAD …', 'OpenSCAD konnte nicht geladen werden: ': 'Could not load OpenSCAD: ', 'OpenSCAD hat keine STL erzeugt': 'OpenSCAD made no STL',
   'Worker-Fehler: ': 'Worker error: ', '3MF wird gebaut …': 'Building 3MF …', '3MF mit {} Platten gespeichert.': '3MF with {} plates saved.', '3MF fehlgeschlagen: ': '3MF failed: ',
+  'Diese Druckplatte an Prusa senden': 'Send this print plate to Prusa',
+  'Mit EasyPrint drucken': 'Print with EasyPrint', 'Im Browser oder am Handy slicen und drucken': 'Slice and print in the browser or on your phone',
+  'In PrusaSlicer öffnen': 'Open in PrusaSlicer', 'Öffnet PrusaSlicer auf diesem Computer': 'Opens PrusaSlicer on this computer',
+  'Lädt die gewählte Platte zu Prusa hoch (dort höchstens 30 Minuten abrufbar). Für EasyPrint brauchst du ein Prusa-Konto.': 'Uploads the selected plate to Prusa (available there for 30 minutes at most). EasyPrint needs a Prusa account.',
+  'Platte wird zu Prusa hochgeladen …': 'Uploading the plate to Prusa …', 'Hochladen zu Prusa fehlgeschlagen: ': 'Upload to Prusa failed: ',
+  'PrusaSlicer wird geöffnet – falls nichts passiert, ist es nicht installiert.': 'Opening PrusaSlicer – if nothing happens, it is not installed.',
   '_stueckliste': '_parts', '_druckjob': '_printjob', '_projekt': '_project', '_teile': '_parts',
 
   // CSV and print job

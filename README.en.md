@@ -47,6 +47,7 @@
 | 🧊 **3D preview** | The whole assembly in 3D, patterns included |
 | 🖨️ **STLs in the browser** | OpenSCAD runs right in the page and renders every print plate to fit your bed. Parts are packed tightly and mixed (fewer plates) – or one kind per plate |
 | 📦 **3MF & ZIP** | All plates in one 3MF file (Bambu Studio, OrcaSlicer, PrusaSlicer) or a ZIP with STLs, parts list and project |
+| 🟠 **EasyPrint & PrusaSlicer** | Open any finished plate in Prusa EasyPrint (online, Prusa account needed) or PrusaSlicer with one click – it is briefly uploaded to Prusa for that |
 | 🔥 **Laser files** | Laser the walls from wood or acrylic: *Export → Laser files (SVG)* lays out every wall with pattern and finger grip on sheets of your size – red is cut, blue is engraved (letter and length as stroke lines). For Bambu Studio (laser), LightBurn, xTool. Wall thickness = sheet thickness, the connectors are printed |
 | 📋 **Assembly plan** | To print or save as PDF: drawing with wall letters, parts list and assembly steps |
 | 🔗 **Share link** | The whole layout is in the link – to send around or for MakerWorld |

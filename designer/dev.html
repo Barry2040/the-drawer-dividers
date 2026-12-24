@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Printables checks this proof of ownership every day: do not remove -->
+<meta name="printables:app" content="https://www.printables.com/app/DR6wPZM">
 <title>Drawer Divider Designer</title>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -237,6 +239,11 @@ dialog .spacer { flex: 1; }
 .stl-row.run .stl-state { color: var(--accent); }
 .stl-row.ok .stl-state { color: var(--ok); }
 .stl-row.err .stl-state, .stl-row.err .stl-info { color: var(--err); }
+.prusa-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.prusa-row select { flex: 1 0 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--panel-2); }
+.prusa-row .btn { flex: 1; justify-content: center; display: inline-flex; align-items: center; gap: 6px; }
+.prusa-row svg { width: 16px; height: 16px; }
+.prusa-row [hidden] { display: none; }
 .stl-progress { height: 6px; border-radius: 3px; background: var(--grid); margin: 12px 0 6px; overflow: hidden; }
 #stlBar { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
@@ -552,6 +559,14 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <div id="stlList"></div>
   <div class="stl-progress"><div id="stlBar"></div></div>
   <div class="hint" id="stlStatus"></div>
+  <div id="prusaBox" hidden>
+    <div class="prusa-row">
+      <select id="prusaPlate" title="Diese Druckplatte an Prusa senden"></select>
+      <button class="btn" id="prusaEasy" title="Im Browser oder am Handy slicen und drucken"><svg viewBox="0 0 73 84" aria-hidden="true"><g fill="#fd5000"><path d="M72.66 16.8 43.59 0 14.52 16.8v33.56l29.07-16.78z"/><path d="M0 67.2 29.08 84l29.07-16.8V33.63L29.08 50.41z"/></g></svg><span>Mit EasyPrint drucken</span></button>
+      <button class="btn" id="prusaSlicer" title="Öffnet PrusaSlicer auf diesem Computer"><svg viewBox="0 0 800 800" aria-hidden="true"><path fill="#808080" d="M680.1 102.4c-131.7-131.8-345.2-131.8-476.9 0s-131.8 345.2 0 476.9z"/><path fill="#ed6b21" d="M123.8 699.5c131.7 131.8 345.2 131.8 476.9 0s131.8-345.2 0-476.9"/></svg><span>In PrusaSlicer öffnen</span></button>
+    </div>
+    <p class="hint">Lädt die gewählte Platte zu Prusa hoch (dort höchstens 30 Minuten abrufbar). Für EasyPrint brauchst du ein Prusa-Konto.</p>
+  </div>
   <div class="actions"><button class="btn" id="stlClose">Schließen</button><button class="btn" id="stl3mf" disabled title="Alle Platten in einer Datei für Bambu Studio, OrcaSlicer, PrusaSlicer">3MF herunterladen</button><button class="btn primary" id="stlZip" disabled>ZIP herunterladen</button></div>
 </dialog>
 

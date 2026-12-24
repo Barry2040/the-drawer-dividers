@@ -5,6 +5,8 @@
 <meta name="dd-standalone" content="1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Printables checks this proof of ownership every day: do not remove -->
+<meta name="printables:app" content="https://www.printables.com/app/DR6wPZM">
 <title>Drawer Divider Designer</title>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -239,6 +241,11 @@ dialog .spacer { flex: 1; }
 .stl-row.run .stl-state { color: var(--accent); }
 .stl-row.ok .stl-state { color: var(--ok); }
 .stl-row.err .stl-state, .stl-row.err .stl-info { color: var(--err); }
+.prusa-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.prusa-row select { flex: 1 0 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--panel-2); }
+.prusa-row .btn { flex: 1; justify-content: center; display: inline-flex; align-items: center; gap: 6px; }
+.prusa-row svg { width: 16px; height: 16px; }
+.prusa-row [hidden] { display: none; }
 .stl-progress { height: 6px; border-radius: 3px; background: var(--grid); margin: 12px 0 6px; overflow: hidden; }
 #stlBar { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
@@ -554,6 +561,14 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <div id="stlList"></div>
   <div class="stl-progress"><div id="stlBar"></div></div>
   <div class="hint" id="stlStatus"></div>
+  <div id="prusaBox" hidden>
+    <div class="prusa-row">
+      <select id="prusaPlate" title="Diese Druckplatte an Prusa senden"></select>
+      <button class="btn" id="prusaEasy" title="Im Browser oder am Handy slicen und drucken"><svg viewBox="0 0 73 84" aria-hidden="true"><g fill="#fd5000"><path d="M72.66 16.8 43.59 0 14.52 16.8v33.56l29.07-16.78z"/><path d="M0 67.2 29.08 84l29.07-16.8V33.63L29.08 50.41z"/></g></svg><span>Mit EasyPrint drucken</span></button>
+      <button class="btn" id="prusaSlicer" title="Öffnet PrusaSlicer auf diesem Computer"><svg viewBox="0 0 800 800" aria-hidden="true"><path fill="#808080" d="M680.1 102.4c-131.7-131.8-345.2-131.8-476.9 0s-131.8 345.2 0 476.9z"/><path fill="#ed6b21" d="M123.8 699.5c131.7 131.8 345.2 131.8 476.9 0s131.8-345.2 0-476.9"/></svg><span>In PrusaSlicer öffnen</span></button>
+    </div>
+    <p class="hint">Lädt die gewählte Platte zu Prusa hoch (dort höchstens 30 Minuten abrufbar). Für EasyPrint brauchst du ein Prusa-Konto.</p>
+  </div>
   <div class="actions"><button class="btn" id="stlClose">Schließen</button><button class="btn" id="stl3mf" disabled title="Alle Platten in einer Datei für Bambu Studio, OrcaSlicer, PrusaSlicer">3MF herunterladen</button><button class="btn primary" id="stlZip" disabled>ZIP herunterladen</button></div>
 </dialog>
 
@@ -723,6 +738,12 @@ const EN = {
   'Fertig – {} STL-Dateien bereit.': 'Done – {} STL files ready.', 'Fertig – {} von {} Platten erzeugt.': 'Done – {} of {} plates made.',
   'OpenSCAD wird geladen …': 'Loading OpenSCAD …', 'OpenSCAD konnte nicht geladen werden: ': 'Could not load OpenSCAD: ', 'OpenSCAD hat keine STL erzeugt': 'OpenSCAD made no STL',
   'Worker-Fehler: ': 'Worker error: ', '3MF wird gebaut …': 'Building 3MF …', '3MF mit {} Platten gespeichert.': '3MF with {} plates saved.', '3MF fehlgeschlagen: ': '3MF failed: ',
+  'Diese Druckplatte an Prusa senden': 'Send this print plate to Prusa',
+  'Mit EasyPrint drucken': 'Print with EasyPrint', 'Im Browser oder am Handy slicen und drucken': 'Slice and print in the browser or on your phone',
+  'In PrusaSlicer öffnen': 'Open in PrusaSlicer', 'Öffnet PrusaSlicer auf diesem Computer': 'Opens PrusaSlicer on this computer',
+  'Lädt die gewählte Platte zu Prusa hoch (dort höchstens 30 Minuten abrufbar). Für EasyPrint brauchst du ein Prusa-Konto.': 'Uploads the selected plate to Prusa (available there for 30 minutes at most). EasyPrint needs a Prusa account.',
+  'Platte wird zu Prusa hochgeladen …': 'Uploading the plate to Prusa …', 'Hochladen zu Prusa fehlgeschlagen: ': 'Upload to Prusa failed: ',
+  'PrusaSlicer wird geöffnet – falls nichts passiert, ist es nicht installiert.': 'Opening PrusaSlicer – if nothing happens, it is not installed.',
   '_stueckliste': '_parts', '_druckjob': '_printjob', '_projekt': '_project', '_teile': '_parts',
 
   // CSV and print job
@@ -3490,6 +3511,7 @@ function openStlDialog() {
     saveBlob(plateFile(pl), new Blob([stl.results.get(num)], { type: 'model/stl' }));
   });
   $('#stlZip').disabled = true; $('#stl3mf').disabled = true;
+  $('#prusaBox').hidden = true; $('#prusaPlate').innerHTML = '';
   $('#stlStatus').textContent = T('Startet …');
   $('#stlBar').style.width = '0%';
   $('#stlDlg').showModal();
@@ -3519,6 +3541,8 @@ function runStl() {
       stl.results.set(m.num, m.data); doneCount++; progress();
       setRow(m.num, 'ok', `${fmt(m.data.length / 1048576)} MB · ${(m.ms / 1000).toFixed(0)} s`);
       $('#stlZip').disabled = false; $('#stl3mf').disabled = false;
+      $('#prusaPlate').add(new Option(`${m.num} · ${stl.plates.find(p => p.num === m.num).label}`, m.num));
+      $('#prusaBox').hidden = false;
     } else if (m.type === 'fail') { doneCount++; progress(); setRow(m.num, 'err', m.text.slice(0, 120)); }
     else if (m.type === 'finished') {
       const ok = stl.results.size;
@@ -3551,6 +3575,41 @@ $('#stl3mf').addEventListener('click', async () => {
   } catch (err) { $('#stlStatus').textContent = T('3MF fehlgeschlagen: ') + (err && err.message || err); }
   btn.disabled = false;
 });
+
+// ---- hand a plate to Prusa EasyPrint / PrusaSlicer -------------------------
+// https://slicer.printables.com/developers/import – one file per call, so one plate at a time.
+const PRUSA_IMPORT = 'https://slicer.printables.com/import';
+function prusaFile() {
+  const num = +$('#prusaPlate').value;
+  return new File([stl.results.get(num)], plateFile(stl.plates.find(p => p.num === num)), { type: 'model/stl' });
+}
+// a real form post: the new tab follows Prusa's redirect and no popup blocker gets in the way
+$('#prusaEasy').addEventListener('click', () => {
+  const form = document.createElement('form'), dt = new DataTransfer();
+  Object.assign(form, { method: 'POST', action: PRUSA_IMPORT, enctype: 'multipart/form-data', target: '_blank', hidden: true });
+  const add = (name, props) => form.append(Object.assign(document.createElement('input'), { name, ...props }));
+  dt.items.add(prusaFile());
+  add('file', { type: 'file', files: dt.files });
+  add('file_source_name', { type: 'hidden', value: 'Drawer Divider Designer' });
+  add('file_source_url', { type: 'hidden', value: PAGES_URL });
+  document.body.append(form); form.submit(); form.remove();
+});
+$('#prusaSlicer').addEventListener('click', async () => {
+  const btn = $('#prusaSlicer'), body = new FormData();
+  body.append('file', prusaFile());
+  btn.disabled = true; $('#stlStatus').textContent = T('Platte wird zu Prusa hochgeladen …');
+  try {
+    const r = await fetch(PRUSA_IMPORT, { method: 'POST', headers: { Accept: 'application/json' }, body });
+    const res = await r.json().catch(() => ({}));
+    // only follow the link type we asked for
+    if (!r.ok || !String(res.prusaslicer_url).startsWith('prusaslicer://')) throw new Error(res.error || 'HTTP ' + r.status);
+    Object.assign(document.createElement('a'), { href: res.prusaslicer_url }).click();
+    $('#stlStatus').textContent = T('PrusaSlicer wird geöffnet – falls nichts passiert, ist es nicht installiert.');
+  } catch (err) { $('#stlStatus').textContent = T('Hochladen zu Prusa fehlgeschlagen: ') + (err && err.message || err); }
+  btn.disabled = false;
+});
+// PrusaSlicer has no mobile version (an iPad reports as a Mac with touch)
+$('#prusaSlicer').hidden = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 </script>
 <script>
@@ -3863,6 +3922,10 @@ const GUIDE = [
       'OpenSCAD rechnet jede Druckplatte direkt im Browser. Danach als <b>3MF</b> (Bambu Studio, OrcaSlicer, PrusaSlicer) oder <b>ZIP</b> mit STLs herunterladen. Beim ersten Mal wird OpenSCAD geladen (Internet nötig).',
       'Make STLs', 'Top → Make STLs',
       'OpenSCAD renders every print plate right in the browser. Then download as <b>3MF</b> (Bambu Studio, OrcaSlicer, PrusaSlicer) or <b>ZIP</b> with STLs. The first time OpenSCAD is loaded (internet needed).'],
+    ['🟠', 'EasyPrint & PrusaSlicer', 'Oben → STLs erzeugen → Platte wählen',
+      'Sobald eine Platte gerechnet ist: <b>Mit EasyPrint drucken</b> öffnet sie in Prusas Online-Slicer (Prusa-Konto nötig), <b>In PrusaSlicer öffnen</b> startet das Programm am Computer. Die Platte wird dafür kurz zu Prusa hochgeladen.',
+      'EasyPrint & PrusaSlicer', 'Top → Make STLs → pick a plate',
+      'As soon as a plate is rendered: <b>Print with EasyPrint</b> opens it in Prusa\'s online slicer (Prusa account needed), <b>Open in PrusaSlicer</b> starts the desktop app. The plate is briefly uploaded to Prusa for that.'],
     ['📦', 'Druckbett & Platten', 'Links → Erweitert → Druckbett, Druckplatten, Ausrichtung',
       '<b>Druckbett</b>: Größe deiner Platte. <b>Gemischt</b> packt alle Teile dicht (weniger Platten), <b>Sortenrein</b> eine Teilesorte pro Platte. <b>Ausrichtung</b>: Wände stehend (schneller) oder liegend (stabiler).',
       'Print bed & plates', 'Left → Advanced → Print bed, Print plates, Orientation',

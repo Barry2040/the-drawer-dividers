@@ -215,6 +215,7 @@ function openStlDialog() {
     saveBlob(plateFile(pl), new Blob([stl.results.get(num)], { type: 'model/stl' }));
   });
   $('#stlZip').disabled = true; $('#stl3mf').disabled = true;
+  $('#prusaBox').hidden = true; $('#prusaPlate').innerHTML = '';
   $('#stlStatus').textContent = T('Startet …');
   $('#stlBar').style.width = '0%';
   $('#stlDlg').showModal();
@@ -244,6 +245,8 @@ function runStl() {
       stl.results.set(m.num, m.data); doneCount++; progress();
       setRow(m.num, 'ok', `${fmt(m.data.length / 1048576)} MB · ${(m.ms / 1000).toFixed(0)} s`);
       $('#stlZip').disabled = false; $('#stl3mf').disabled = false;
+      $('#prusaPlate').add(new Option(`${m.num} · ${stl.plates.find(p => p.num === m.num).label}`, m.num));
+      $('#prusaBox').hidden = false;
     } else if (m.type === 'fail') { doneCount++; progress(); setRow(m.num, 'err', m.text.slice(0, 120)); }
     else if (m.type === 'finished') {
       const ok = stl.results.size;
@@ -276,3 +279,38 @@ $('#stl3mf').addEventListener('click', async () => {
   } catch (err) { $('#stlStatus').textContent = T('3MF fehlgeschlagen: ') + (err && err.message || err); }
   btn.disabled = false;
 });
+
+// ---- hand a plate to Prusa EasyPrint / PrusaSlicer -------------------------
+// https://slicer.printables.com/developers/import – one file per call, so one plate at a time.
+const PRUSA_IMPORT = 'https://slicer.printables.com/import';
+function prusaFile() {
+  const num = +$('#prusaPlate').value;
+  return new File([stl.results.get(num)], plateFile(stl.plates.find(p => p.num === num)), { type: 'model/stl' });
+}
+// a real form post: the new tab follows Prusa's redirect and no popup blocker gets in the way
+$('#prusaEasy').addEventListener('click', () => {
+  const form = document.createElement('form'), dt = new DataTransfer();
+  Object.assign(form, { method: 'POST', action: PRUSA_IMPORT, enctype: 'multipart/form-data', target: '_blank', hidden: true });
+  const add = (name, props) => form.append(Object.assign(document.createElement('input'), { name, ...props }));
+  dt.items.add(prusaFile());
+  add('file', { type: 'file', files: dt.files });
+  add('file_source_name', { type: 'hidden', value: 'Drawer Divider Designer' });
+  add('file_source_url', { type: 'hidden', value: PAGES_URL });
+  document.body.append(form); form.submit(); form.remove();
+});
+$('#prusaSlicer').addEventListener('click', async () => {
+  const btn = $('#prusaSlicer'), body = new FormData();
+  body.append('file', prusaFile());
+  btn.disabled = true; $('#stlStatus').textContent = T('Platte wird zu Prusa hochgeladen …');
+  try {
+    const r = await fetch(PRUSA_IMPORT, { method: 'POST', headers: { Accept: 'application/json' }, body });
+    const res = await r.json().catch(() => ({}));
+    // only follow the link type we asked for
+    if (!r.ok || !String(res.prusaslicer_url).startsWith('prusaslicer://')) throw new Error(res.error || 'HTTP ' + r.status);
+    Object.assign(document.createElement('a'), { href: res.prusaslicer_url }).click();
+    $('#stlStatus').textContent = T('PrusaSlicer wird geöffnet – falls nichts passiert, ist es nicht installiert.');
+  } catch (err) { $('#stlStatus').textContent = T('Hochladen zu Prusa fehlgeschlagen: ') + (err && err.message || err); }
+  btn.disabled = false;
+});
+// PrusaSlicer has no mobile version (an iPad reports as a Mac with touch)
+$('#prusaSlicer').hidden = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
