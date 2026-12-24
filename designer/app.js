@@ -1755,6 +1755,7 @@ for (const b of $$('[data-export]')) b.addEventListener('click', () => {
   }
   if (k === 'scad') download(fileBase() + '_druckjob.scad', jobScad(), 'text/plain');
   if (k === 'laser') openLaser();
+  if (k === 'prusa') openStlDialog();
   if (k === 'print') window.print();
   if (k === 'offline') saveOffline();
   if (k === 'link') shareLink();

@@ -34,7 +34,7 @@
 html, body { margin: 0; height: 100%; }
 body { background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; overflow: hidden; }
 button, input, select { font: inherit; color: inherit; }
-header { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 650; letter-spacing: .1px; white-space: nowrap; }
 .logo svg { width: 22px; height: 22px; }
 .logo small { font-weight: 500; color: var(--muted); }
@@ -43,6 +43,7 @@ header { display: flex; align-items: center; gap: 12px; padding: 8px 14px; backg
 .spacer { flex: 1; }
 .btn { border: 1px solid var(--line-2); background: var(--panel); padding: 5px 11px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .btn:hover { background: var(--panel-2); }
+.btn:disabled { opacity: .5; cursor: default; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.primary:hover { filter: brightness(1.06); }
 .btn svg { width: 15px; height: 15px; }
@@ -260,7 +261,6 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   main { grid-template-columns: 1fr; grid-template-rows: auto 70vh auto; }
   aside.left, aside.right { border: 0; border-bottom: 1px solid var(--line); }
   .tool span { display: none; }
-  header { flex-wrap: wrap; }
 }
 
 @media print {
@@ -312,6 +312,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
     <button class="btn" id="btnExport">Export
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="menu-pop">
+      <button data-export="prusa"><b>EasyPrint / PrusaSlicer</b><small>Druckplatten rechnen und direkt bei Prusa öffnen</small></button>
       <button data-export="scad"><b>OpenSCAD-Druckjob</b><small>Alle Teile in einer .scad – Teil wählen, STL exportieren</small></button>
       <button data-export="link"><b>Link teilen</b><small>Das ganze Layout steckt im Link – zum Verschicken oder für MakerWorld</small></button>
       <button data-export="laser"><b>Laserdateien (SVG)</b><small>Wände aus Holz oder Acryl lasern – die Verbinder druckst du</small></button>
@@ -559,7 +560,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <div id="stlList"></div>
   <div class="stl-progress"><div id="stlBar"></div></div>
   <div class="hint" id="stlStatus"></div>
-  <div id="prusaBox" hidden>
+  <div id="prusaBox">
     <div class="prusa-row">
       <select id="prusaPlate" title="Diese Druckplatte an Prusa senden"></select>
       <button class="btn" id="prusaEasy" title="Im Browser oder am Handy slicen und drucken"><svg viewBox="0 0 73 84" aria-hidden="true"><g fill="#fd5000"><path d="M72.66 16.8 43.59 0 14.52 16.8v33.56l29.07-16.78z"/><path d="M0 67.2 29.08 84l29.07-16.8V33.63L29.08 50.41z"/></g></svg><span>Mit EasyPrint drucken</span></button>

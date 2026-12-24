@@ -215,7 +215,8 @@ function openStlDialog() {
     saveBlob(plateFile(pl), new Blob([stl.results.get(num)], { type: 'model/stl' }));
   });
   $('#stlZip').disabled = true; $('#stl3mf').disabled = true;
-  $('#prusaBox').hidden = true; $('#prusaPlate').innerHTML = '';
+  $('#prusaPlate').replaceChildren(new Option(T('Wartet auf die erste Platte …')));
+  for (const id of PRUSA_CTRLS) $(id).disabled = true;
   $('#stlStatus').textContent = T('Startet …');
   $('#stlBar').style.width = '0%';
   $('#stlDlg').showModal();
@@ -245,8 +246,8 @@ function runStl() {
       stl.results.set(m.num, m.data); doneCount++; progress();
       setRow(m.num, 'ok', `${fmt(m.data.length / 1048576)} MB · ${(m.ms / 1000).toFixed(0)} s`);
       $('#stlZip').disabled = false; $('#stl3mf').disabled = false;
+      if (stl.results.size === 1) { $('#prusaPlate').replaceChildren(); for (const id of PRUSA_CTRLS) $(id).disabled = false; }
       $('#prusaPlate').add(new Option(`${m.num} · ${stl.plates.find(p => p.num === m.num).label}`, m.num));
-      $('#prusaBox').hidden = false;
     } else if (m.type === 'fail') { doneCount++; progress(); setRow(m.num, 'err', m.text.slice(0, 120)); }
     else if (m.type === 'finished') {
       const ok = stl.results.size;
@@ -283,6 +284,7 @@ $('#stl3mf').addEventListener('click', async () => {
 // ---- hand a plate to Prusa EasyPrint / PrusaSlicer -------------------------
 // https://slicer.printables.com/developers/import – one file per call, so one plate at a time.
 const PRUSA_IMPORT = 'https://slicer.printables.com/import';
+const PRUSA_CTRLS = ['#prusaPlate', '#prusaEasy', '#prusaSlicer'];
 function prusaFile() {
   const num = +$('#prusaPlate').value;
   return new File([stl.results.get(num)], plateFile(stl.plates.find(p => p.num === num)), { type: 'model/stl' });
@@ -310,7 +312,7 @@ $('#prusaSlicer').addEventListener('click', async () => {
     Object.assign(document.createElement('a'), { href: res.prusaslicer_url }).click();
     $('#stlStatus').textContent = T('PrusaSlicer wird geöffnet – falls nichts passiert, ist es nicht installiert.');
   } catch (err) { $('#stlStatus').textContent = T('Hochladen zu Prusa fehlgeschlagen: ') + (err && err.message || err); }
-  btn.disabled = false;
+  btn.disabled = !stl.results.size;
 });
 // PrusaSlicer has no mobile version (an iPad reports as a Mac with touch)
 $('#prusaSlicer').hidden = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);

@@ -131,6 +131,7 @@ const EN = {
   'Fertig – {} STL-Dateien bereit.': 'Done – {} STL files ready.', 'Fertig – {} von {} Platten erzeugt.': 'Done – {} of {} plates made.',
   'OpenSCAD wird geladen …': 'Loading OpenSCAD …', 'OpenSCAD konnte nicht geladen werden: ': 'Could not load OpenSCAD: ', 'OpenSCAD hat keine STL erzeugt': 'OpenSCAD made no STL',
   'Worker-Fehler: ': 'Worker error: ', '3MF wird gebaut …': 'Building 3MF …', '3MF mit {} Platten gespeichert.': '3MF with {} plates saved.', '3MF fehlgeschlagen: ': '3MF failed: ',
+  'EasyPrint / PrusaSlicer': 'EasyPrint / PrusaSlicer', 'Wartet auf die erste Platte …': 'Waiting for the first plate …', 'Druckplatten rechnen und direkt bei Prusa öffnen': 'Render print plates and open them at Prusa',
   'Diese Druckplatte an Prusa senden': 'Send this print plate to Prusa',
   'Mit EasyPrint drucken': 'Print with EasyPrint', 'Im Browser oder am Handy slicen und drucken': 'Slice and print in the browser or on your phone',
   'In PrusaSlicer öffnen': 'Open in PrusaSlicer', 'Öffnet PrusaSlicer auf diesem Computer': 'Opens PrusaSlicer on this computer',
