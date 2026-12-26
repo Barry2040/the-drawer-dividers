@@ -91,7 +91,7 @@
 | **Grid rails** | Toothed rails on the sides, the walls snap in between the teeth |
 | **Clamp directly** | The walls run up to the drawer wall, no part at the edge |
 
-V3 follows the MakerWorld projects [V1 – The Drawer Dividers](https://makerworld.com/en/models/496828-the-drawer-dividers) and [V2 – Parametric System](https://makerworld.com/en/models/3106623-the-drawer-dividers-v2-parametric-system). The defaults are those of V2: 2 mm walls, 0.2 mm tolerance, open connectors.
+V3 follows the MakerWorld projects [V1 – The Drawer Dividers](https://makerworld.com/en/models/496828-the-drawer-dividers) and V2 – Parametric System. The defaults are those of V2: 2 mm walls, 0.2 mm tolerance, open connectors.
 
 ## 🛠️ Step by step
 
@@ -268,7 +268,6 @@ scad/
   tolerance_test.scad         tolerance test
   lib/drawer_divider.scad     library – all geometry and the layout logic
 dist/makerworld/en/ de/       single files for MakerWorld (library inlined, generated)
-legacy/v2-original/           original V2 SCADs
 docs/                         banners and screenshots for the README
 tools/
   build.py                    makes all generated files
@@ -301,10 +300,10 @@ python tools/build.py
 | [three.js](https://threejs.org) | 3D preview | MIT |
 | [nginx](https://nginx.org) ([nginx-unprivileged](https://github.com/nginxinc/docker-nginx-unprivileged)) | web server in the Docker image | BSD-2-Clause |
 
-Ideas and dimensions come from the predecessors on MakerWorld: [V1](https://makerworld.com/en/models/496828-the-drawer-dividers) and [V2](https://makerworld.com/en/models/3106623-the-drawer-dividers-v2-parametric-system).
+Ideas and dimensions come from the predecessors on MakerWorld: [V1](https://makerworld.com/en/models/496828-the-drawer-dividers) and V2.
 
 ## 📄 License
 
 © Barry2040. This project is licensed under [CC BY-NC-SA 4.0](LICENSE): you may share and adapt it as long as you credit me, do not use it commercially and use the same license.
 
-Not included are the original V2 files in `legacy/v2-original/` (the license on the [MakerWorld page of V2](https://makerworld.com/en/models/3106623-the-drawer-dividers-v2-parametric-system) applies to them), the font in `fonts/` ([its own license](fonts/LICENSE-Liberation.txt)) and the third-party projects listed above.
+Not included are the font in `fonts/` ([its own license](fonts/LICENSE-Liberation.txt)) and the third-party projects listed above.

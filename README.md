@@ -91,7 +91,7 @@
 | **Raster-Schienen** | Zahnschienen an den Seiten, die Wände rasten zwischen den Zähnen ein |
 | **Direkt klemmen** | Die Wände laufen bis zur Schubladenwand, kein Teil am Rand |
 
-V3 ist der Nachfolger der MakerWorld-Projekte [V1 – The Drawer Dividers](https://makerworld.com/de/models/496828-the-drawer-dividers) und [V2 – Parametric System](https://makerworld.com/de/models/3106623-the-drawer-dividers-v2-parametric-system). Die Standardwerte sind die von V2: 2 mm Wände, 0,2 mm Toleranz, offene Verbinder.
+V3 ist der Nachfolger der MakerWorld-Projekte [V1 – The Drawer Dividers](https://makerworld.com/de/models/496828-the-drawer-dividers) und V2 – Parametric System. Die Standardwerte sind die von V2: 2 mm Wände, 0,2 mm Toleranz, offene Verbinder.
 
 ## 🛠️ Schritt für Schritt
 
@@ -268,7 +268,6 @@ scad/
   tolerance_test.scad         Toleranztest
   lib/drawer_divider.scad     Bibliothek – alle Geometrie und die Layout-Logik
 dist/makerworld/en/ de/       Einzeldateien für MakerWorld (Bibliothek eingebettet, werden erzeugt)
-legacy/v2-original/           Original-SCADs von V2
 docs/                         Banner und Screenshots für die README
 tools/
   build.py                    erzeugt alle generierten Dateien
@@ -301,10 +300,10 @@ python tools/build.py
 | [three.js](https://threejs.org) | 3D-Vorschau | MIT |
 | [nginx](https://nginx.org) ([nginx-unprivileged](https://github.com/nginxinc/docker-nginx-unprivileged)) | Webserver im Docker-Image | BSD-2-Clause |
 
-Die Ideen und Maße stammen aus den Vorgängern auf MakerWorld: [V1](https://makerworld.com/de/models/496828-the-drawer-dividers) und [V2](https://makerworld.com/de/models/3106623-the-drawer-dividers-v2-parametric-system).
+Die Ideen und Maße stammen aus den Vorgängern auf MakerWorld: [V1](https://makerworld.com/de/models/496828-the-drawer-dividers) und V2.
 
 ## 📄 Lizenz
 
 © Barry2040. Dieses Projekt steht unter [CC BY-NC-SA 4.0](LICENSE): Teilen und Verändern ist erlaubt, wenn du mich als Urheber nennst, nichts damit verdienst und dieselbe Lizenz verwendest.
 
-Ausgenommen sind die Original-Dateien von V2 in `legacy/v2-original/` (für sie gilt die Lizenz auf der [MakerWorld-Seite von V2](https://makerworld.com/de/models/3106623-the-drawer-dividers-v2-parametric-system)), die Schrift in `fonts/` ([eigene Lizenz](fonts/LICENSE-Liberation.txt)) und die oben genannten fremden Projekte.
+Ausgenommen sind die Schrift in `fonts/` ([eigene Lizenz](fonts/LICENSE-Liberation.txt)) und die oben genannten fremden Projekte.
