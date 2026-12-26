@@ -302,3 +302,9 @@ python tools/build.py
 | [nginx](https://nginx.org) ([nginx-unprivileged](https://github.com/nginxinc/docker-nginx-unprivileged)) | Webserver im Docker-Image | BSD-2-Clause |
 
 Die Ideen und Maße stammen aus den Vorgängern auf MakerWorld: [V1](https://makerworld.com/de/models/496828-the-drawer-dividers) und [V2](https://makerworld.com/de/models/3106623-the-drawer-dividers-v2-parametric-system).
+
+## 📄 Lizenz
+
+© Barry2040. Dieses Projekt steht unter [CC BY-NC-SA 4.0](LICENSE): Teilen und Verändern ist erlaubt, wenn du mich als Urheber nennst, nichts damit verdienst und dieselbe Lizenz verwendest.
+
+Ausgenommen sind die Original-Dateien von V2 in `legacy/v2-original/` (für sie gilt die Lizenz auf der [MakerWorld-Seite von V2](https://makerworld.com/de/models/3106623-the-drawer-dividers-v2-parametric-system)), die Schrift in `fonts/` ([eigene Lizenz](fonts/LICENSE-Liberation.txt)) und die oben genannten fremden Projekte.
